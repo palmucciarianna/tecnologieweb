@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Esercizio 1 - DOM ed eventi</title>
+    <script src="script.js" defer></script>
+    <!-- defer modulo si esegue quando completo -->
+     <!-- dice al browser di scaricare lo script mentre analizza l'HTML, 
+      esegue solo dopo aver completato il parsing dell'HTML,
+      mantiene l'ordine di esecuzione degli script -->
+  </head>
+  <body>
+    <h1>Manipolazione del DOM con JavaScript</h1>
+
+    <!-- spostamento funziona dopo un po perchè InnerHTML considera tutti gli spazi, anche andate a capo -->
+    <!-- <p id="messaggio"> -->
+    <p id="messaggio" style="white-space: pre-wrap">
+      
+        
+      Lorem <strong>ipsum</strong> dolor sit amet, consectetur adipiscing elit.
+      Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+    </p>
+
+    <button id="maiuscolo" type="button">Maiuscolo</button>
+    <button id="minuscolo" type="button">Minuscolo</button>
+    <button id="sposta" type="button">Sposta</button>
+  </body>
+</html>
