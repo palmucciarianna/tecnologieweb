@@ -1,0 +1,85 @@
+/* Impostazioni comuni: il testo eredita il font monospace. */
+body {
+    font-family: monospace;
+    font-size: 100%;
+}
+
+/* Intestazione e navigazione condividono il gradiente. */
+header,
+nav {
+    background: linear-gradient(to bottom right, pink, yellow, pink, purple);
+}
+
+header {
+    width: 100%;
+    margin: 1% 0;
+    padding: 2% 0;
+    border-bottom: 3px solid purple;
+    color: purple;
+    text-align: right;
+}
+
+/* La section è prima nell'HTML, ma deve apparire a destra. */
+section {
+    float: right;
+    width: 50%;
+    margin: 1%;
+    padding: 0 1%;
+}
+
+section > p {
+    color: black;
+    text-align: left;
+}
+
+nav {
+    float: left;
+    width: 15%;
+    margin: 0 1%;
+    padding: 1%;
+    border-top: 3px solid purple;
+}
+
+nav ul {
+    list-style-type: square;
+    text-align: left;
+    line-height: 2;
+}
+
+nav:hover {
+    background: linear-gradient(to bottom right, purple, pink, yellow, pink);
+}
+
+nav a:hover {
+    background-color: purple;
+    color: white;
+    font-weight: bold;
+    padding: 1%;
+}
+
+aside {
+    float: left;
+    width: 20%;
+    margin: 1% 2%;
+    padding: 0 1%;
+}
+
+aside p {
+    color: purple;
+}
+
+footer {
+    /* Riporta il footer sotto tutte le colonne flottanti. */
+    clear: both;
+    width: 100%;
+    margin: 1% 0;
+    padding: 2% 0;
+    background: linear-gradient(to top left, pink, yellow, pink, purple);
+}
+
+footer p {
+    margin: 0;
+    color: purple;
+    text-align: center;
+    font-size: 80%;
+}
