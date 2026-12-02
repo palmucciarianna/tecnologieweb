@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+body {
+    font-family: arial;
+    color: white;
+}
+.flex-container {
+    display: flex;
+    width: 450px;
+    height: 250px;
+    background-color: grey;
+}
+.flex-item {
+    background-color: darkred;
+    width: 100px;
+    height: 100px;
+    margin: 10px;
+    padding: 10px;
+}
+.first {
+    order: 0;
+}
+
+.last {
+    order: 10;
+}
+
+
+
+</style>
+</head>
+<body>
+
+<div class="flex-container">
+  <div class="flex-item last">flex item 1</div>
+  <div class="flex-item first">flex item 2</div>
+  <div class="flex-item">flex item 3</div>
+</div>
+
+</body>
+</html>

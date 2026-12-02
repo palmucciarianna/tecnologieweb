@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+body {
+    font-family: arial;
+    color: white;
+}
+.flex-container {
+    display: flex;
+    width: 600px;
+    height: 250px;
+    background-color: grey;
+}
+
+.flex-item {
+    background-color: darkred;
+    margin: 10px;
+    text-align: center;
+    width: 300px;
+}
+
+.shrink {
+    flex-shrink: 3;
+}
+
+
+</style>
+</head>
+<body>
+
+  <div class="flex-container">
+    <div class="flex-item">flex item 1</div>
+    <div class="flex-item shrink">flex item 2</div>
+    <div class="flex-item">flex item 3</div>
+  </div>
+
+</body>
+</html>
