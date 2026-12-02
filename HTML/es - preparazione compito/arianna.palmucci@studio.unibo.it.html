@@ -1,0 +1,101 @@
+<!DOCTYPE html> 
+<!--Scrivere il codice HTML5 valido, ben formato, accessibile (WCAG 2.0, livello A) 
+e semanticamente corretto per realizzare un documento che contenga una intestazione 
+di primo livello “Contatti” e un form diviso in due parti:
+
+La prima parte, dal titolo “Informazioni Anagrafiche”, deve consentire i seguenti input:
+Nome, Cognome, Codice Fiscale, Data di nascita, Luogo di Nascita, Indirizzo.
+La seconda parte, dal titolo “Preferenze”, deve consentire i seguenti input:
+Assicurazione, a scelta (radio) tra Primo Livello, Secondo Livello e Terzo Livello.
+Mezzo Preferito (select) a scelta tra Automobile, Moto, Bicicletta e Monopattino.
+Automunito (checkbox).
+Descrizione (textarea).
+Bottoni di Submit e Cancella della form.
+
+NB: IL NOME DEL FILE DEVE ESSERE vostraemailunibo.html-->
+<html lang="it">
+    <head>
+        <meta charset="UTF-8">
+        <title>Contatti</title>
+    </head>
+    <body>
+        <main>
+            <h1>Contatti</h1>
+            <form action="#" method="post">
+                <fieldset>
+                    <legend>Informazioni Anagrafiche</legend>
+                    <p>
+                        <label for="nome">Nome:</label>
+                        <input type="text" id="nome" name="nome">
+                    </p>
+                    <p>
+                        <label for="cognome">Cognome:</label>
+                        <input type="text" id="cognome" name="cognome">
+                    </p>
+                    <p>
+                        <label for="codice-fiscale">Codice Fiscale:</label>
+                        <input type="text" id="codice-fiscale" name="codice_fiscale">
+                    </p>
+                    <p>
+                        <label for="data-nascita">Data di nascita:</label>
+                        <input type="date" id="data-nascita" name="data_nascita">
+                    </p>
+                    <p>
+                        <label for="luogo-nascita">Luogo di nascita:</label>
+                        <input type="text" id="luogo-nascita" name="luogo_nascita">
+                    </p>
+
+                    <p>
+                        <label for="indirizzo">Indirizzo:</label>
+                        <input type="text" id="indirizzo" name="indirizzo">
+                    </p>
+                </fieldset>
+                <fieldset>
+                    <legend>Preferenze</legend>
+                    <fieldset>
+                        <legend>Assicurazione</legend>
+
+                        <p>
+                            <input type="radio" id="primo-livello"
+                                name="assicurazione" value="primo">
+                            <label for="primo-livello">Primo Livello</label>
+                        </p>
+                        <p>
+                            <input type="radio" id="secondo-livello"
+                                name="assicurazione" value="secondo">
+                            <label for="secondo-livello">Secondo Livello</label>
+                        </p>
+                        <p>
+                            <input type="radio" id="terzo-livello"
+                                name="assicurazione" value="terzo">
+                            <label for="terzo-livello">Terzo Livello</label>
+                        </p>
+                    </fieldset>
+                    <p>
+                        <label for="mezzo-preferito">Mezzo Preferito:</label>
+                        <select id="mezzo-preferito" name="mezzo_preferito">
+                            <option value="automobile">Automobile</option>
+                            <option value="moto">Moto</option>
+                            <option value="bicicletta">Bicicletta</option>
+                            <option value="monopattino">Monopattino</option>
+                        </select>
+                    </p>
+                    <p>
+                        <input type="checkbox" id="automunito"
+                            name="automunito" value="si">
+                        <label for="automunito">Automunito</label>
+                    </p>
+                    <p>
+                        <label for="descrizione">Descrizione:</label>
+                        <textarea id="descrizione" name="descrizione"
+                                rows="4" cols="40"></textarea>
+                    </p>
+                </fieldset>
+                <p>
+                    <button type="submit">Invia</button>
+                    <button type="reset">Cancella</button>
+                </p>
+            </form>
+        </main>
+    </body>
+</html>
