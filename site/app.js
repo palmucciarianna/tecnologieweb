@@ -9,6 +9,8 @@
   let lightboxState = { title: "", images: [], index: 0 };
 
   const root = document.getElementById("sections-root");
+  const sidebarNav = document.getElementById("sidebar-nav");
+  const sidebar = document.getElementById("sidebar");
   const toolsGrid = document.getElementById("tools-grid");
   const searchInput = document.getElementById("search-input");
   const clearSearchBtn = document.getElementById("clear-search");
@@ -52,7 +54,7 @@
     const ids = getAllTrackableIds();
     const doneCount = ids.filter((id) => Boolean(progress[id])).length;
     const pct = ids.length ? Math.round((doneCount / ids.length) * 100) : 0;
-    progressText.textContent = `${doneCount} / ${ids.length} completati (${pct}%)`;
+    progressText.textContent = `${doneCount} / ${ids.length} (${pct}%)`;
     progressBar.style.width = `${pct}%`;
   }
 
@@ -63,7 +65,10 @@
       item.title,
       item.subtitle || "",
       item.description || "",
+      item.summary || "",
       item.group || "",
+      ...(item.rules || []),
+      ...(item.snippets ? item.snippets.map((s) => `${s.title} ${s.code}`) : []),
       ...(item.tags || []),
       ...(item.links ? item.links.map((l) => l.label) : [])
     ]
@@ -85,6 +90,78 @@
     if (kind === "launch") return "🚀";
     if (kind === "zip") return "🗜️";
     return "📎";
+  }
+
+  function renderTheoryCard(item) {
+    const isDone = Boolean(progress[item.id]);
+    const tagsHtml = (item.tags || [])
+      .slice(0, 5)
+      .map((t) => `<span class="badge">${escapeHtml(t)}</span>`)
+      .join("");
+
+    const rulesHtml =
+      item.rules && item.rules.length
+        ? `<div class="rules-box">
+            <div class="rules-title">Regole d'oro da ricordare</div>
+            <ul class="rules-list">
+              ${item.rules.map((r) => `<li>${escapeHtml(r)}</li>`).join("")}
+            </ul>
+          </div>`
+        : "";
+
+    const snippetsHtml = (item.snippets || [])
+      .map(
+        (sn) => `
+        <div class="snippet-box">
+          <div class="snippet-header">
+            <span>${escapeHtml(sn.title)} (${escapeHtml(sn.lang)})</span>
+            <button class="mini-btn copy-code-btn" type="button">Copia codice</button>
+          </div>
+          <pre><code>${escapeHtml(sn.code)}</code></pre>
+        </div>`
+      )
+      .join("");
+
+    const linksHtml = (item.links || [])
+      .map(
+        (link) =>
+          `<a class="link-btn ${escapeHtml(link.kind)}" href="${encodeURI(link.url)}" target="_blank" rel="noopener">
+            ${iconForKind(link.kind)} ${escapeHtml(link.label)}
+          </a>`
+      )
+      .join("");
+
+    const quizBtnsHtml = (item.quizIds || [])
+      .map((qid) => {
+        const q = data.quizzes.find((x) => x.id === qid);
+        if (!q) return "";
+        return `<button class="link-btn launch" type="button" data-quiz-id="${escapeHtml(qid)}" data-idx="0">
+          📝 Quiz: ${escapeHtml(q.title)} (${q.images.length})
+        </button>`;
+      })
+      .join("");
+
+    return `
+      <article class="card ${isDone ? "done" : ""}" data-id="${escapeHtml(item.id)}">
+        <div class="card-top">
+          <div>
+            <h3 class="card-title">${escapeHtml(item.title)}</h3>
+            ${item.summary ? `<p class="card-sub">${escapeHtml(item.summary)}</p>` : ""}
+          </div>
+          <label class="check-wrap" title="Segna come studiato">
+            <input type="checkbox" class="progress-check" data-id="${escapeHtml(item.id)}" ${isDone ? "checked" : ""}>
+            <span>Studiato</span>
+          </label>
+        </div>
+        <div class="badges">${tagsHtml}</div>
+        ${
+          rulesHtml || snippetsHtml
+            ? `<div class="study-body">${rulesHtml}${snippetsHtml}</div>`
+            : ""
+        }
+        <div class="links-row">${linksHtml}${quizBtnsHtml}</div>
+      </article>
+    `;
   }
 
   function renderCard(item, isQuiz = false) {
@@ -147,17 +224,22 @@
     `;
   }
 
-  function renderGroupedSection(sectionTitle, items, isQuiz = false) {
+  function renderSection(secId, sectionTitle, items, mode) {
     const filtered = items.filter(matchesSearch);
     if (!filtered.length) return "";
 
+    const isTheory = mode === "theory";
+    const isQuiz = mode === "quiz";
     const hasGroups = filtered.some((i) => i.group);
+
     if (!hasGroups) {
       return `
-        <section class="section-block">
-          <h2 class="section-title">${escapeHtml(sectionTitle)}</h2>
-          <div class="cards-grid">
-            ${filtered.map((item) => renderCard(item, isQuiz)).join("")}
+        <section class="section-block" id="${escapeHtml(secId)}">
+          <div class="section-header">
+            <h2 class="section-title">${escapeHtml(sectionTitle)}</h2>
+          </div>
+          <div class="${isTheory ? "theory-stack" : "cards-grid"}">
+            ${filtered.map((item) => (isTheory ? renderTheoryCard(item) : renderCard(item, isQuiz))).join("")}
           </div>
         </section>
       `;
@@ -174,33 +256,44 @@
     for (const [groupName, groupItems] of groups.entries()) {
       inner += `
         <h3 class="group-heading">${escapeHtml(groupName)}</h3>
-        <div class="cards-grid">
-          ${groupItems.map((item) => renderCard(item, isQuiz)).join("")}
+        <div class="${isTheory ? "theory-stack" : "cards-grid"}">
+          ${groupItems.map((item) => (isTheory ? renderTheoryCard(item) : renderCard(item, isQuiz))).join("")}
         </div>
       `;
     }
 
     return `
-      <section class="section-block">
-        <h2 class="section-title">${escapeHtml(sectionTitle)}</h2>
+      <section class="section-block" id="${escapeHtml(secId)}">
+        <div class="section-header">
+          <h2 class="section-title">${escapeHtml(sectionTitle)}</h2>
+        </div>
         ${inner}
       </section>
     `;
   }
 
+  function renderSidebar(visibleSections) {
+    const links = visibleSections
+      .map((s) => `<li><a href="#${escapeHtml(s.secId)}">${escapeHtml(s.short)}</a></li>`)
+      .join("");
+    sidebarNav.innerHTML = `${links}<li><a href="#sec-tools">🛠️ Note &amp; Strumenti</a></li>`;
+  }
+
   function render() {
     const sections = [
-      { key: "theory", title: "📚 Teoria — Slide PDF", items: data.theory, isQuiz: false },
-      { key: "labs", title: "🧪 Laboratori (lanciabili in HTML)", items: data.labs, isQuiz: false },
-      { key: "exercises", title: "✏️ Esercizi & Esempi", items: data.exercises, isQuiz: false },
-      { key: "quizzes", title: "📝 Quiz (Teoria & Laboratori)", items: data.quizzes, isQuiz: true },
-      { key: "project", title: "🎯 Progetto d'Esame", items: data.project, isQuiz: false },
-      { key: "archive2526", title: "🗂️ Archivio Corso 25-26", items: data.archive2526, isQuiz: false }
+      { key: "theory", secId: "sec-theory", short: "📚 Teoria & Regole", title: "📚 Teoria — Regole, Codice & Slide PDF", items: data.theory, mode: "theory" },
+      { key: "labs", secId: "sec-labs", short: "🧪 Laboratori (01–07)", title: "🧪 Laboratori (lanciabili in HTML)", items: data.labs, mode: "card" },
+      { key: "exercises", secId: "sec-exercises", short: "✏️ Esercizi & Demo", title: "✏️ Esercizi & Esempi", items: data.exercises, mode: "card" },
+      { key: "quizzes", secId: "sec-quizzes", short: "📝 Quiz", title: "📝 Quiz (Teoria & Laboratori)", items: data.quizzes, mode: "quiz" },
+      { key: "project", secId: "sec-project", short: "🎯 Progetto d'Esame", title: "🎯 Progetto d'Esame", items: data.project, mode: "card" },
+      { key: "archive2526", secId: "sec-archive2526", short: "🗂️ Archivio 25-26", title: "🗂️ Archivio Corso 25-26", items: data.archive2526, mode: "card" }
     ];
 
-    const html = sections
-      .filter((s) => activeTab === "all" || activeTab === s.key)
-      .map((s) => renderGroupedSection(s.title, s.items, s.isQuiz))
+    const activeSections = sections.filter((s) => activeTab === "all" || activeTab === s.key);
+    renderSidebar(activeSections);
+
+    const html = activeSections
+      .map((s) => renderSection(s.secId, s.title, s.items, s.mode))
       .join("");
 
     root.innerHTML =
@@ -293,11 +386,32 @@
     }
   });
 
-  root.addEventListener("click", (e) => {
-    const btn = e.target.closest("[data-quiz-id]");
-    if (btn) {
-      openLightbox(btn.dataset.quizId, Number(btn.dataset.idx) || 0);
+  root.addEventListener("click", async (e) => {
+    const quizBtn = e.target.closest("[data-quiz-id]");
+    if (quizBtn) {
+      openLightbox(quizBtn.dataset.quizId, Number(quizBtn.dataset.idx) || 0);
+      return;
     }
+
+    const copyBtn = e.target.closest(".copy-code-btn");
+    if (copyBtn) {
+      const code = copyBtn.closest(".snippet-box").querySelector("code").textContent;
+      try {
+        await navigator.clipboard.writeText(code);
+        copyBtn.textContent = "Copiato!";
+        setTimeout(() => (copyBtn.textContent = "Copia codice"), 1500);
+      } catch {
+        copyBtn.textContent = "Errore copia";
+      }
+    }
+  });
+
+  document.getElementById("sidebar-toggle").addEventListener("click", () => {
+    sidebar.classList.toggle("open");
+  });
+
+  sidebarNav.addEventListener("click", () => {
+    sidebar.classList.remove("open");
   });
 
   document.getElementById("lightbox-close").addEventListener("click", closeLightbox);
@@ -319,9 +433,9 @@
     try {
       await navigator.clipboard.writeText(cmd);
       e.target.textContent = "Copiato!";
-      setTimeout(() => (e.target.textContent = "Copia comando"), 1500);
+      setTimeout(() => (e.target.textContent = "Copia"), 1500);
     } catch {
-      e.target.textContent = "Copia manualmente";
+      e.target.textContent = "Manuale";
     }
   });
 

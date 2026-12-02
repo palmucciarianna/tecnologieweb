@@ -3,42 +3,41 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tecnologie Web — Course Hub</title>
+  <title>Tecnologie Web — Study Hub</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <header class="topbar">
-    <div class="container topbar-inner">
+    <div class="topbar-inner">
       <div class="brand">
+        <button id="sidebar-toggle" class="icon-btn mobile-only" type="button" aria-label="Menu sezioni">☰</button>
         <span class="brand-badge">TW</span>
         <div>
-          <h1>Tecnologie Web</h1>
-          <p class="subtitle">Hub di studio · Teoria, Lab, Esercizi, Quiz &amp; Progetto</p>
+          <h1>Tecnologie Web · Study Hub</h1>
+          <p class="subtitle">Regole d'esame, snippet di codice, slide PDF, lab lanciabili e quiz</p>
         </div>
       </div>
 
       <div class="topbar-actions">
         <div class="progress-pill" title="Progresso di studio salvato in locale">
-          <span id="progress-text">0 / 0 completati</span>
+          <span id="progress-text">0 / 0</span>
           <div class="progress-bar-wrap">
             <div id="progress-bar" class="progress-bar-fill"></div>
           </div>
         </div>
-        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Cambia tema" title="Cambia tema chiaro/scuro">
-          🌓
-        </button>
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Cambia tema" title="Cambia tema chiaro/scuro">🌓</button>
       </div>
     </div>
 
-    <div class="container controls-row">
+    <div class="controls-row">
       <div class="search-wrap">
-        <input id="search-input" type="search" placeholder="Cerca slide, lab, quiz, esercizi (es. flexbox, ajax, vue, lab03)..." aria-label="Cerca risorse">
+        <input id="search-input" type="search" placeholder="Cerca regole, comandi, slide, lab, quiz (es. flexbox, fetch, pdo, scope, wcag)..." aria-label="Cerca risorse">
         <button id="clear-search" class="clear-btn" type="button" hidden aria-label="Pulisci ricerca">✕</button>
       </div>
 
       <nav class="tabs" aria-label="Categorie">
         <button class="tab active" data-tab="all" type="button">Tutto</button>
-        <button class="tab" data-tab="theory" type="button">Teoria</button>
+        <button class="tab" data-tab="theory" type="button">Teoria &amp; Regole</button>
         <button class="tab" data-tab="labs" type="button">Laboratori</button>
         <button class="tab" data-tab="exercises" type="button">Esercizi</button>
         <button class="tab" data-tab="quizzes" type="button">Quiz</button>
@@ -48,30 +47,36 @@
     </div>
   </header>
 
-  <main class="container main-content">
-    <section class="server-banner" id="server-banner">
-      <div>
-        <strong>Nota per Lab 04–07 e Fetch/JSON:</strong>
-        i lab con <code>fetch()</code>, Vue o PHP non funzionano aprendo il file via <code>file://</code>.
-        Avvia un server locale dalla root <code>tecnologieweb/</code>:
-        <code id="server-cmd">python3 -m http.server 8000</code>
-        <button id="copy-server-cmd" class="mini-btn" type="button">Copia comando</button>
+  <div class="layout">
+    <aside id="sidebar" class="sidebar" aria-label="Indice rapido">
+      <div class="sidebar-section">
+        <div class="sidebar-heading">Indice rapido</div>
+        <ul class="sidebar-nav" id="sidebar-nav"></ul>
       </div>
-      <span class="banner-hint">Poi apri <code>http://localhost:8000/site/</code></span>
-    </section>
+      <div class="sidebar-section">
+        <div class="sidebar-heading">Server locale (Lab 04–07)</div>
+        <p class="sidebar-note">Per `fetch()`, JSON e Vue avvia da `tecnologieweb/`:</p>
+        <div class="cmd-box">
+          <code id="server-cmd">python3 -m http.server 8000</code>
+          <button id="copy-server-cmd" class="mini-btn" type="button">Copia</button>
+        </div>
+      </div>
+    </aside>
 
-    <div id="sections-root"></div>
+    <main class="main-content">
+      <div id="sections-root"></div>
 
-    <section class="tools-section" id="tools-section">
-      <h2 class="section-title">Note &amp; Strumenti Utili</h2>
-      <div id="tools-grid" class="tools-grid"></div>
-    </section>
-  </main>
+      <section class="tools-section" id="sec-tools">
+        <h2 class="section-title">🛠️ Note &amp; Strumenti Utili</h2>
+        <div id="tools-grid" class="tools-grid"></div>
+      </section>
 
-  <footer class="footer container">
-    <p>Tecnologie Web · Tutti i collegamenti puntano ai file locali del repository · Progresso salvato nel browser (<code>localStorage</code>)</p>
-    <button id="reset-progress" class="link-danger" type="button">Azzera progresso</button>
-  </footer>
+      <footer class="footer">
+        <p>Tecnologie Web · Collegamenti diretti ai file del repository · Progresso salvato in <code>localStorage</code></p>
+        <button id="reset-progress" class="link-danger" type="button">Azzera progresso</button>
+      </footer>
+    </main>
+  </div>
 
   <!-- Lightbox per sfogliare gli screenshot dei quiz -->
   <div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true" aria-labelledby="lightbox-title">

@@ -5,8 +5,14 @@ window.COURSE_DATA = {
       id: "th-intro",
       group: "Introduzione & Fondamenti",
       title: "0. Introduzione al corso",
-      type: "PDF",
       tags: ["intro", "programma", "esame"],
+      summary: "Struttura del corso (6 CFU), modalità d'esame (scritto + progetto) e panoramica sullo stack client/server.",
+      rules: [
+        "L'esame verifica sia la parte teorica (domande + esercizi HTML/CSS/JS/PHP) sia il progetto pratico.",
+        "Ogni elaborato deve rispettare validazione W3C (HTML + CSS) e accessibilità (WCAG / MAUVE++)."
+      ],
+      snippets: [],
+      quizIds: [],
       links: [
         { label: "Slide PDF", url: "../intro/0_introduzione.pdf", kind: "pdf" }
       ]
@@ -14,9 +20,28 @@ window.COURSE_DATA = {
     {
       id: "th-arch",
       group: "Introduzione & Fondamenti",
-      title: "1. Architettura del Web",
-      type: "PDF + Risorse",
-      tags: ["http", "architettura", "url", "client-server", "tcp"],
+      title: "1. Architettura del Web & HTTP",
+      tags: ["http", "architettura", "url", "client-server", "tcp", "dns"],
+      summary: "Modello client-server, URI/URL, DNS, protocollo HTTP (stateless, metodi, status code, header) e differenza tra web statico e dinamico.",
+      rules: [
+        "HTTP è stateless: ogni richiesta è indipendente; per mantenere lo stato servono Cookie o Sessioni.",
+        "GET è idempotente e sicura (parametri in query string, cachabile); POST invia dati nel body (non idempotente, usata per creare/modificare).",
+        "Status code principali: 2xx successo (200 OK, 201 Created), 3xx redirect (301/302), 4xx errore client (400, 401, 403, 404), 5xx errore server (500).",
+        "Struttura URL: schema://host[:porta]/percorso?query#frammento."
+      ],
+      snippets: [
+        {
+          title: "Richiesta e Risposta HTTP",
+          lang: "http",
+          code: `GET /api/articoli?categoria=web HTTP/1.1
+Host: example.com
+Accept: application/json
+
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8`
+        }
+      ],
+      quizIds: ["qz-arch"],
       links: [
         { label: "Slide PDF", url: "../fondamenti/1_architettura.pdf", kind: "pdf" },
         { label: "Chapter 2 (PPT)", url: "../fondamenti/risorse/Chapter_2_V6.3 (1).ppt", kind: "file" },
@@ -26,9 +51,37 @@ window.COURSE_DATA = {
     {
       id: "th-html-intro",
       group: "HTML",
-      title: "2. HTML Introduzione",
-      type: "PDF",
-      tags: ["html", "tag", "struttura", "semantica"],
+      title: "2. HTML Introduzione & Semantica",
+      tags: ["html", "tag", "struttura", "semantica", "doctype"],
+      summary: "HTML5 descrive la struttura e il significato (semantica) dei contenuti, non la presentazione.",
+      rules: [
+        "Inizia sempre con <!DOCTYPE html> e imposta <html lang=\"it\"> (obbligatorio per accessibilità e screen reader).",
+        "Usa tag semantici (<header>, <nav>, <main>, <article>, <section>, <aside>, <footer>) al posto di <div> generici.",
+        "Un solo <h1> per pagina (o gerarchia coerente h1 → h2 → h3 senza saltare livelli).",
+        "Usa <strong> (importanza semantica) ed <em> (enfasi), non <b> o <i> per stile."
+      ],
+      snippets: [
+        {
+          title: "Scheletro HTML5 semantico",
+          lang: "html",
+          code: `<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Titolo Pagina</title>
+</head>
+<body>
+  <header><nav>...</nav></header>
+  <main>
+    <article><h1>Titolo</h1><p>Testo...</p></article>
+  </main>
+  <footer>...</footer>
+</body>
+</html>`
+        }
+      ],
+      quizIds: ["qz-html-intro"],
       links: [
         { label: "Slide PDF", url: "../HTML/2_html_intro.pdf", kind: "pdf" }
       ]
@@ -36,9 +89,27 @@ window.COURSE_DATA = {
     {
       id: "th-html-struttura",
       group: "HTML",
-      title: "3. HTML Struttura e Multimedia",
-      type: "PDF",
-      tags: ["html", "liste", "link", "immagini", "semantica"],
+      title: "3. HTML Struttura, Link, Liste & Multimedia",
+      tags: ["html", "liste", "link", "immagini", "alt", "multimedia"],
+      summary: "Collegamenti ipertestuali, liste ordinate/non ordinate/di definizione, immagini e contenuti multimediali accessibili.",
+      rules: [
+        "Ogni <img> informativa DEVE avere l'attributo alt descrittivo; se puramente decorativa usa alt=\"\" (stringa vuota).",
+        "I testi dei link devono essere autoesplicativi (evita \"clicca qui\", preferisci \"Scarica il programma PDF\").",
+        "Liste: <ul> (non ordinata), <ol> (ordinata), <dl>/<dt>/<dd> (definizioni); i <li> vanno solo dentro <ul> o <ol>.",
+        "Percorsi relativi: ./ (cartella corrente), ../ (cartella superiore), / (root del sito)."
+      ],
+      snippets: [
+        {
+          title: "Immagine accessibile con figure e link",
+          lang: "html",
+          code: `<figure>
+  <img src="img/schema.png" alt="Schema architettura client-server">
+  <figcaption>Architettura HTTP</figcaption>
+</figure>
+<a href="docs/guida.pdf" target="_blank" rel="noopener">Apri guida (PDF)</a>`
+        }
+      ],
+      quizIds: ["qz-html-struttura", "qz-html-tabelle"],
       links: [
         { label: "Slide PDF", url: "../HTML/3_html_struttura.pdf", kind: "pdf" }
       ]
@@ -47,8 +118,35 @@ window.COURSE_DATA = {
       id: "th-html-tabelle",
       group: "HTML",
       title: "4. HTML Tabelle",
-      type: "PDF",
-      tags: ["html", "tabelle", "table", "accessibilità"],
+      tags: ["html", "tabelle", "table", "scope", "caption", "accessibilità"],
+      summary: "Tabelle esclusivamente per dati tabellari (mai per layout), strutturate con thead, tbody, tfoot e attributi di accessibilità.",
+      rules: [
+        "Usa <caption> per dare un titolo alla tabella e <thead> / <tbody> / <tfoot> per separare intestazione, corpo e piè.",
+        "Ogni cella di intestazione usa <th> (non <td>) con scope=\"col\" oppure scope=\"row\" per gli screen reader.",
+        "Per celle unite usa colspan=\"N\" (colonne) e rowspan=\"N\" (righe); per tabelle complesse usa headers e id."
+      ],
+      snippets: [
+        {
+          title: "Tabella accessibile W3C",
+          lang: "html",
+          code: `<table>
+  <caption>Orario Lezioni</caption>
+  <thead>
+    <tr>
+      <th scope="col">Giorno</th>
+      <th scope="col">Materia</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">Lunedì</th>
+      <td>Tecnologie Web</td>
+    </tr>
+  </tbody>
+</table>`
+        }
+      ],
+      quizIds: ["qz-html-tabelle"],
       links: [
         { label: "Slide PDF", url: "../HTML/4_html_tabelle.pdf", kind: "pdf" }
       ]
@@ -56,9 +154,33 @@ window.COURSE_DATA = {
     {
       id: "th-html-form",
       group: "HTML",
-      title: "5. HTML Form e Validazione",
-      type: "PDF",
-      tags: ["html", "form", "input", "validazione"],
+      title: "5. HTML Form & Validazione",
+      tags: ["html", "form", "input", "label", "validazione", "fieldset"],
+      summary: "Raccolta dati utente, associazione label-input, tipi HTML5 e attributi di validazione client-side.",
+      rules: [
+        "Ogni campo di input DEVE avere una <label for=\"id\"> associata (l'attributo id dell'input deve coincidere con for della label).",
+        "L'attributo name è ciò che viene inviato al server (senza name il campo non parte nel submit!).",
+        "Raggruppa input correlati (es. radio button) con <fieldset> e <legend>.",
+        "La validazione HTML5 (required, type=\"email\", min, max, pattern) migliora l'UX ma va SEMPRE ripetuta lato server."
+      ],
+      snippets: [
+        {
+          title: "Form accessibile con validazione",
+          lang: "html",
+          code: `<form action="/login.php" method="post">
+  <fieldset>
+    <legend>Credenziali</legend>
+    <label for="email">Email</label>
+    <input id="email" name="email" type="email" required autocomplete="email">
+
+    <label for="pwd">Password</label>
+    <input id="pwd" name="password" type="password" minlength="8" required>
+  </fieldset>
+  <button type="submit">Accedi</button>
+</form>`
+        }
+      ],
+      quizIds: ["qz-html-form"],
       links: [
         { label: "Slide PDF", url: "../HTML/5_html_form.pdf", kind: "pdf" }
       ]
@@ -66,9 +188,33 @@ window.COURSE_DATA = {
     {
       id: "th-css-intro",
       group: "CSS & Layout",
-      title: "6. CSS Intro, Box Model e Flexbox",
-      type: "PDF",
-      tags: ["css", "box model", "flexbox", "selettori", "layout"],
+      title: "6. CSS Intro, Selettori, Box Model & Flexbox",
+      tags: ["css", "box model", "flexbox", "selettori", "specificità", "layout"],
+      summary: "Cascata, specificità, Box Model (content, padding, border, margin) e layout monodimensionale con Flexbox.",
+      rules: [
+        "Specificità (dal più forte): inline style > #id > .classe / :pseudo-classe / [attr] > elemento / ::pseudo-elemento.",
+        "Imposta sempre box-sizing: border-box; così width e height includono padding e border (evita sforamenti).",
+        "In Flexbox: display: flex sul contenitore; justify-content allinea sull'asse principale, align-items sull'asse trasversale.",
+        "Usa flex-wrap: wrap per mandare a capo gli elementi quando non c'è spazio."
+      ],
+      snippets: [
+        {
+          title: "Reset Box Model + Centratura Flexbox",
+          lang: "css",
+          code: `*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+.container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}`
+        }
+      ],
+      quizIds: ["qz-css-box"],
       links: [
         { label: "Slide PDF", url: "../CSS/6_css_intro_boxmodel_flexbox.pdf", kind: "pdf" }
       ]
@@ -77,8 +223,36 @@ window.COURSE_DATA = {
       id: "th-css-resp",
       group: "CSS & Layout",
       title: "7. CSS Visual Effects & Responsiveness",
-      type: "PDF",
-      tags: ["css", "media query", "responsive", "transition", "animation"],
+      tags: ["css", "media query", "responsive", "transition", "animation", "mobile first"],
+      summary: "Approccio Mobile-First, media query, unità relative (rem, em, %, vw/vh), transizioni e animazioni CSS.",
+      rules: [
+        "Mobile-first: scrivi prima lo stile per schermi piccoli e aggiungi @media (min-width: ...) per schermi più grandi.",
+        "Non dimenticare <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"> nell'<head>.",
+        "Preferisci unità relative (rem per font e spaziature, % / fr per layout) invece di px fissi.",
+        "Usa transition per cambi di stato semplici (:hover) e @keyframes + animation per sequenze multi-step."
+      ],
+      snippets: [
+        {
+          title: "Media Query Mobile-First & Transition",
+          lang: "css",
+          code: `.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: 768px) {
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.btn {
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}`
+        }
+      ],
+      quizIds: ["qz-css-vis"],
       links: [
         { label: "Slide PDF", url: "../CSS/7_css_visualeffect_responsiveness.pdf", kind: "pdf" }
       ]
@@ -87,8 +261,29 @@ window.COURSE_DATA = {
       id: "th-tailwind",
       group: "CSS & Layout",
       title: "Tailwind CSS (2026-2027)",
-      type: "PDF",
       tags: ["css", "tailwind", "utility", "responsive"],
+      summary: "Framework utility-first: classi atomiche per spacing, flexbox, grid, colori, stati (:hover/:focus) e breakpoint responsivi.",
+      rules: [
+        "Breakpoint mobile-first: nessuna prefisso = mobile, sm: (640px), md: (768px), lg: (1024px), xl: (1280px).",
+        "Stati interattivi con prefissi: hover:bg-blue-700, focus:ring-2, disabled:opacity-50.",
+        "Usa @apply nei CSS separati solo per componenti molto ripetuti, altrimenti preferisci le utility dirette in HTML."
+      ],
+      snippets: [
+        {
+          title: "Card responsiva con Tailwind",
+          lang: "html",
+          code: `<div class="max-w-md mx-auto p-6 bg-white rounded-xl shadow-md md:flex md:items-center gap-4">
+  <img class="w-16 h-16 rounded-full object-cover" src="avatar.svg" alt="Speaker">
+  <div>
+    <h2 class="text-lg font-semibold text-slate-900">Nome Speaker</h2>
+    <button class="mt-2 px-4 py-1.5 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700">
+      Dettagli
+    </button>
+  </div>
+</div>`
+        }
+      ],
+      quizIds: ["qz-lab2"],
       links: [
         { label: "Slide PDF", url: "../CSS/Tailwind-CSS_Tecnologie-Web_2026-2027.pdf", kind: "pdf" }
       ]
@@ -97,8 +292,29 @@ window.COURSE_DATA = {
       id: "th-js-intro",
       group: "Programmazione (JS, Vue, PHP)",
       title: "8. JavaScript Intro & Sintassi",
-      type: "PDF",
-      tags: ["js", "javascript", "sintassi", "funzioni", "oggetti"],
+      tags: ["js", "javascript", "sintassi", "funzioni", "oggetti", "array"],
+      summary: "Tipizzazione dinamica, scope (let/const), funzioni, arrow function, metodi degli array e oggetti/classi ES6.",
+      rules: [
+        "Usa sempre const (di default) o let (se riassegni); evita var perché ha function-scope e hoisting problematico.",
+        "Usa === e !== (confronto stretto valore + tipo) invece di == / != per evitare conversioni implicite.",
+        "Metodi array fondamentali: map() trasforma, filter() filtra, find() trova il primo, reduce() aggrega.",
+        "Attenzione a this: nelle arrow function this è ereditato dal contesto lessicale esterno."
+      ],
+      snippets: [
+        {
+          title: "Array methods & Destructuring",
+          lang: "javascript",
+          code: `const articoli = [
+  { id: 1, titolo: "HTML", letto: true },
+  { id: 2, titolo: "CSS", letto: false }
+];
+
+const daLeggere = articoli
+  .filter(({ letto }) => !letto)
+  .map(a => a.titolo);`
+        }
+      ],
+      quizIds: ["qz-js-sintassi"],
       links: [
         { label: "Slide PDF", url: "../programmazione/JS/8_js_intro_sintassi.pdf", kind: "pdf" }
       ]
@@ -107,8 +323,33 @@ window.COURSE_DATA = {
       id: "th-js-dom",
       group: "Programmazione (JS, Vue, PHP)",
       title: "9. JavaScript DOM ed Eventi",
-      type: "PDF",
-      tags: ["js", "dom", "eventi", "validazione"],
+      tags: ["js", "dom", "eventi", "validazione", "querySelector"],
+      summary: "Selezione e manipolazione degli elementi del DOM, gestione eventi, bubbling/delegation e validazione form.",
+      rules: [
+        "Carica lo script con <script src=\"app.js\" defer></script> oppure attendi DOMContentLoaded.",
+        "Preferisci document.querySelector() / querySelectorAll() e addEventListener() (mai onclick inline in HTML).",
+        "Nei form usa event.preventDefault() sul submit per validare via JS prima di inviare o aggiornare la pagina.",
+        "Per sicurezza contro XSS, usa textContent per inserire testo utente (evita innerHTML con dati non fidati)."
+      ],
+      snippets: [
+        {
+          title: "Gestione submit form + DOM",
+          lang: "javascript",
+          code: `const form = document.querySelector("#login-form");
+const msg = document.querySelector("#errore");
+
+form.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const email = form.elements.email.value.trim();
+  if (!email.includes("@")) {
+    msg.textContent = "Inserisci un'email valida.";
+    return;
+  }
+  msg.textContent = "";
+});`
+        }
+      ],
+      quizIds: ["qz-dom", "qz-lab3"],
       links: [
         { label: "Slide PDF", url: "../programmazione/JS/9_js_DOM_eventi.pdf", kind: "pdf" }
       ]
@@ -116,9 +357,33 @@ window.COURSE_DATA = {
     {
       id: "th-js-async",
       group: "Programmazione (JS, Vue, PHP)",
-      title: "10. JavaScript Async & AJAX",
-      type: "PDF",
+      title: "10. JavaScript Async, Promise & AJAX (Fetch)",
       tags: ["js", "async", "fetch", "ajax", "json", "promise"],
+      summary: "Programmazione asincrona, Event Loop, Promise, async/await e chiamate HTTP con Fetch API + JSON.",
+      rules: [
+        "fetch() rigetta la Promise SOLO per errori di rete, NON per HTTP 404/500: controlla sempre if (!res.ok) throw new Error(...).",
+        "Ricorda sempre di gestire gli errori con try { ... } catch (err) { ... } attorno ad await.",
+        "JSON.stringify(obj) converte un oggetto JS in stringa JSON; response.json() fa il parsing della risposta.",
+        "Le richieste fetch() verso file locali richiedono un server HTTP (es. python3 -m http.server), non file://."
+      ],
+      snippets: [
+        {
+          title: "Fetch GET e POST con async/await",
+          lang: "javascript",
+          code: `async function caricaArticoli() {
+  try {
+    const res = await fetch("data/articoli.json");
+    if (!res.ok) throw new Error(\`HTTP \${res.status}\`);
+    const dati = await res.json();
+    return dati;
+  } catch (err) {
+    console.error("Errore caricamento:", err);
+    return [];
+  }
+}`
+        }
+      ],
+      quizIds: ["qz-lab6"],
       links: [
         { label: "Slide PDF", url: "../programmazione/JS/10_js_async_ajax.pdf", kind: "pdf" }
       ]
@@ -127,8 +392,37 @@ window.COURSE_DATA = {
       id: "th-vue",
       group: "Programmazione (JS, Vue, PHP)",
       title: "11. Vue.js",
-      type: "PDF",
-      tags: ["vue", "componenti", "router", "spa", "js"],
+      tags: ["vue", "componenti", "router", "spa", "js", "direttive"],
+      summary: "Reattività dichiarativa, direttive (v-bind, v-on, v-model, v-if, v-for), computed, componenti (props/emit) e Vue Router.",
+      rules: [
+        "Usa sempre :key univoca nei cicli v-for (es. :key=\"item.id\").",
+        "Non combinare mai v-if e v-for sullo stesso elemento: usa <template v-for> o filtra con una computed property.",
+        "Flusso dati tra componenti: il padre passa dati con props, il figlio notifica cambiamenti con $emit.",
+        "Usa computed per valori derivati (cachati) e methods per azioni/eventi."
+      ],
+      snippets: [
+        {
+          title: "Componente Vue 3 (Options API)",
+          lang: "javascript",
+          code: `const app = Vue.createApp({
+  data() {
+    return { filtro: "", articoli: [] };
+  },
+  computed: {
+    filtrati() {
+      return this.articoli.filter(a =>
+        a.titolo.toLowerCase().includes(this.filtro.toLowerCase())
+      );
+    }
+  },
+  async mounted() {
+    const res = await fetch("data/articoli.json");
+    this.articoli = await res.json();
+  }
+});`
+        }
+      ],
+      quizIds: ["qz-lab5"],
       links: [
         { label: "Slide PDF", url: "../programmazione/Vue/11_vue.pdf", kind: "pdf" }
       ]
@@ -136,9 +430,33 @@ window.COURSE_DATA = {
     {
       id: "th-php",
       group: "Programmazione (JS, Vue, PHP)",
-      title: "12. PHP Sintassi e Sicurezza",
-      type: "PDF",
-      tags: ["php", "backend", "sql", "sicurezza", "sessioni"],
+      title: "12. PHP Sintassi, Sessioni & Sicurezza",
+      tags: ["php", "backend", "sql", "sicurezza", "sessioni", "pdo", "xss"],
+      summary: "Esecuzione server-side, superglobali ($_GET, $_POST, $_SESSION), connessione DB con PDO e difesa da SQL Injection, XSS e password hashing.",
+      rules: [
+        "MAI concatenare input utente nelle query SQL: usa sempre Prepared Statements ($stmt = $pdo->prepare(...); $stmt->execute([...])).",
+        "Previeni XSS facendo escaping dell'output HTML con htmlspecialchars($str, ENT_QUOTES, 'UTF-8').",
+        "Password: salva solo hash con password_hash($pwd, PASSWORD_DEFAULT) e verifica con password_verify($pwd, $hash).",
+        "Chiama session_start() all'inizio dello script prima di qualsiasi output HTML; al logout usa session_destroy()."
+      ],
+      snippets: [
+        {
+          title: "Query sicura con PDO + Output escape",
+          lang: "php",
+          code: `<?php
+session_start();
+$stmt = $pdo->prepare("SELECT id, nome, password FROM utenti WHERE email = ?");
+$stmt->execute([$_POST["email"]]);
+$utente = $stmt->fetch();
+
+if ($utente && password_verify($_POST["password"], $utente["password"])) {
+  $_SESSION["user_id"] = $utente["id"];
+  echo htmlspecialchars($utente["nome"], ENT_QUOTES, "UTF-8");
+}
+?>`
+        }
+      ],
+      quizIds: [],
       links: [
         { label: "Slide PDF", url: "../programmazione/PHP/12_php_sintassi_sicurezza.pdf", kind: "pdf" }
       ]
@@ -147,8 +465,15 @@ window.COURSE_DATA = {
       id: "th-design",
       group: "Design, Accessibilità & UX",
       title: "13. Web Design",
-      type: "PDF",
-      tags: ["design", "colore", "tipografia", "layout"],
+      tags: ["design", "colore", "tipografia", "layout", "gerarchia"],
+      summary: "Principi visivi (allineamento, prossimità, ripetizione, contrasto), teoria del colore, tipografia leggibile e griglie.",
+      rules: [
+        "Gerarchia visiva: guida l'occhio con dimensione, peso, colore e spazio bianco (whitespace).",
+        "Contrasto colore sufficiente tra testo e sfondo (WCAG AA: almeno 4.5:1 per testo normale, 3:1 per testo grande).",
+        "Limita la palette (colore primario, secondario/accento, neutri) e usa massimo 2 famiglie di font."
+      ],
+      snippets: [],
+      quizIds: ["qz-design"],
       links: [
         { label: "Slide PDF", url: "../design/13_webdesign.pdf", kind: "pdf" }
       ]
@@ -156,9 +481,24 @@ window.COURSE_DATA = {
     {
       id: "th-a11y",
       group: "Design, Accessibilità & UX",
-      title: "14. Accessibilità Web",
-      type: "PDF",
-      tags: ["accessibilità", "wcag", "aria", "screen reader"],
+      title: "14. Accessibilità Web (WCAG & ARIA)",
+      tags: ["accessibilità", "wcag", "aria", "screen reader", "tastiera"],
+      summary: "I 4 principi WCAG (Percepibile, Utilizzabile, Comprensibile, Robusto), navigazione da tastiera, ruoli semantici e attributi ARIA.",
+      rules: [
+        "Principi POUR: Percepibile (alt text, contrasto), Utilizzabile (tutto raggiungibile via Tab/Invio), Comprensibile (lang, errori chiari), Robusto (HTML valido).",
+        "Prima regola ARIA: se esiste un elemento HTML nativo semantico (<button>, <nav>, <main>), usa quello invece di <div role=\"button\">.",
+        "Non rimuovere mai :focus / outline senza fornire un indicatore di focus visibile alternativo.",
+        "Valida sempre con W3C Validator e MAUVE++ 2.1."
+      ],
+      snippets: [
+        {
+          title: "Skip link & Bottone accessibile",
+          lang: "html",
+          code: `<a class="skip-link" href="#contenuto-principale">Vai al contenuto principale</a>
+<button type="button" aria-label="Chiudi finestra" aria-expanded="false">✕</button>`
+        }
+      ],
+      quizIds: ["qz-a11y"],
       links: [
         { label: "Slide PDF", url: "../design/14_accessibilità_Web.pdf", kind: "pdf" }
       ]
@@ -167,8 +507,15 @@ window.COURSE_DATA = {
       id: "th-ux",
       group: "Design, Accessibilità & UX",
       title: "15. Usabilità & UX",
-      type: "PDF",
-      tags: ["usabilità", "ux", "euristiche", "nielsen"],
+      tags: ["usabilità", "ux", "euristiche", "nielsen", "test"],
+      summary: "Definizione ISO di usabilità (efficacia, efficienza, soddisfazione), le 10 euristiche di Nielsen e valutazione UX.",
+      rules: [
+        "10 Euristiche di Nielsen da ricordare: visibilità dello stato del sistema, corrispondenza col mondo reale, controllo e libertà (Undo), consistenza e standard, prevenzione degli errori.",
+        "Altre euristiche chiave: riconoscimento invece del ricordo, flessibilità ed efficienza, design minimalista, messaggi d'errore costruttivi, aiuto e documentazione.",
+        "Il feedback dell'interfaccia deve essere immediato (es. spinner su caricamento, conferma su salvataggio)."
+      ],
+      snippets: [],
+      quizIds: ["qz-ux"],
       links: [
         { label: "Slide PDF", url: "../design/15_usabilita_UX.pdf", kind: "pdf" }
       ]
@@ -177,8 +524,14 @@ window.COURSE_DATA = {
       id: "th-seo",
       group: "Design, Accessibilità & UX",
       title: "Seminario SEO e Accessibilità (DISI Cesena)",
-      type: "PDF",
-      tags: ["seo", "accessibilità", "seminario"],
+      tags: ["seo", "accessibilità", "seminario", "meta"],
+      summary: "Ottimizzazione per i motori di ricerca (SEO on-page), struttura semantica, meta tag, performance e sinergia con l'accessibilità.",
+      rules: [
+        "SEO e accessibilità condividono molte pratiche: <title> unico e descrittivo, <meta name=\"description\">, gerarchia <h1>–<h3> pulita, alt text sulle immagini.",
+        "URL leggibili e parlanti, tempi di caricamento rapidi e sito mobile-friendly migliorano il ranking."
+      ],
+      snippets: [],
+      quizIds: [],
       links: [
         { label: "Slide PDF", url: "../design/Seminario SEO e accessibilità - DISI Cesena - Teoria e esercitazioni - v6.1 .pdf", kind: "pdf" }
       ]
@@ -339,7 +692,7 @@ window.COURSE_DATA = {
     {
       id: "ex-css-flexbox",
       group: "Esempi CSS & Flexbox",
-      title: "Esempi Flexbox (15 demo interattive)",
+      title: "Esempi Flexbox (10 demo chiave)",
       tags: ["css", "flexbox", "layout"],
       links: [
         { label: "Esempio Completo", url: "../CSS/risorse/esempi_flexbox/esempio_completo.html", kind: "launch" },
@@ -357,7 +710,7 @@ window.COURSE_DATA = {
     {
       id: "ex-css-1",
       group: "Esempi CSS & Flexbox",
-      title: "Esempi CSS Base (Selettori, Box Model, Position, Float)",
+      title: "Esempi CSS Base (Box Model, Position, Float)",
       tags: ["css", "selettori", "position", "float", "box model"],
       links: [
         { label: "Box Model", url: "../CSS/risorse/css-1-esempi/box model/00_esempio.html", kind: "launch" },
