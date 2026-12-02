@@ -1,0 +1,8 @@
+da fare ogni volta
+- Validator W3C
+- AChecker
+- Mauve++ 2.1
+
+- fogli di stile di stile di reset
+
+- ispeziona -> rete -> disabilita cache = X
