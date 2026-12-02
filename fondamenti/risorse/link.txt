@@ -1,0 +1,14 @@
+W3C, Architecture of the World Wide Web, Volume One
+https://www.w3.org/TR/2004/REC-webarch-20041215/
+
+W3C, Web Architecture
+https://www.w3.org/standards/
+
+Gregory Gromov, Roads and Crossroads of the Internet History URL
+https://www.netvalley.com/cgi-bin/intval/net_history.pl?chapter=1
+
+Tim Berners-Lee, How It All Started (2004)
+https://www.w3.org/2004/Talks/w3c10-HowItAllStarted/
+
+Jakob Nielsen, The History of Hypertext (1995)
+https://www.nngroup.com/articles/hypertext-history/
