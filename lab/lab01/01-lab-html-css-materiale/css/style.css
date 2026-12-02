@@ -1,0 +1,212 @@
+aside img {
+  width: 50px;
+}
+
+aside section ul {
+  background-color: red;
+}
+
+/* regola di reset */
+/* a volte utile anche foglio di stile di reset */
+body,
+body > h1,
+ul {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: #f3f4f6;
+  font-family: Arial, Helvetica, sans-serif;
+  /* 3 a cascata in ordine, in base al supporto di OS */
+}
+
+body > header,
+footer {
+  background-color: #1f2937;
+  color: #fff;
+  /* comodo per specificare quando a coppie è uguale */
+  text-align: center;
+  padding: 20px 0;
+}
+
+nav ul {
+  /* ul è dentro nav */
+  display: flex; /* mod flexbox: elementi uno accanto all'altro */
+  flex-wrap: wrap; /* gli permette di andare a capo visto il 45% */
+  justify-content: space-between;
+}
+
+ul {
+  list-style-type: none; /* senza pallini */
+}
+
+nav ul li {
+  width: 45%;
+  margin-top: 10px;
+  background-color: #374151;
+  text-align: center;
+  border-radius: 5px;
+}
+
+nav {
+  margin: 0 5%;
+}
+
+/*
+nav > ul {
+}
+*/
+
+nav ul li a {
+  display: block; /* per far attivare padding */
+  color: #fff;
+  /* mettendolo in nav ul li a sarebbe stato sovrascritto dal browser per potenza */
+  text-decoration: none;
+  padding: 7px 0;
+}
+
+body > div > main {
+  margin: 0 5%;
+}
+
+main > article {
+  background-color: #fff;
+  border: 1px solit #d1d5db;
+  border-radius: 10px;
+  box-shadow: 0 2p 6px;
+  box-shadow: 0 2px 6px #d1d5db;
+  padding: 0 5% 20px;
+  text-align: center;
+}
+
+main > article > img {
+  width: 100%;
+  max-height: 200px;
+}
+
+main > article > h3,
+main > article > p {
+  text-align: left;
+}
+
+main > article > p {
+  font-size: 12px;
+}
+
+main > article > a,
+main > form input[type="submit"] {
+  color: #fff;
+  background-color: #2563eb;
+  padding: 7px 12px;
+  border-radius: 6px;
+  text-decoration: none;
+}
+
+aside {
+  background-color: #fff;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px #d1d5db;
+  margin: 0 5%;
+}
+
+main table {
+  width: 100%;
+  /*border-spacing: 0; -> no perchè sarebbe solo appicicamento di 2 bordi*/
+  border-collapse: collapse;
+}
+
+main table th,
+main table td {
+  border: 1px solid #d1d5db;
+}
+
+main table th {
+  background-color: #f3f4f6;
+}
+
+form ul {
+  width: 80%;
+}
+
+form ul li {
+  margin-bottom: 20px;
+}
+
+form ul li:last-child {
+  width: 20;
+}
+
+form label {
+  display: block;
+  cursor: pointer;
+}
+
+form input:not([type="submit"]) {
+  width: 50%;
+  box-sizing: border-box;
+  border: 1px solid #9ca3af;
+  border-radius: 5px;
+  padding: 6px;
+}
+
+aside > section {
+  padding: 0 5% 20px;
+}
+
+main > section,
+main > form {
+  padding: 20px 5%;
+}
+
+aside ul li {
+  margin-bottom: 10px;
+}
+
+aside img {
+  width: 50px;
+}
+
+aside a {
+  text-decoration: none;
+}
+
+footer {
+  margin-top: 20px;
+}
+
+@media screen and (min-width: 768px) {
+  nav {
+    margin: 0 10%;
+  }
+  nav ul li {
+    width: 19%;
+    margin-right: 8% !important;
+  }
+  nav ul li:last-child {
+    margin-right: 0 !important;
+  }
+  body > div {
+    display: flex;
+  }
+  body > div > main,
+  body > div > aside {
+    display: inline-block;
+    vertical-align: top;
+  }
+  body > div > main {
+    width: 50%;
+    margin: 0 0 0 10%;
+  }
+  div > main > h2 {
+    height: 50%;
+    line-height: 50px;
+    margin: 0;
+  }
+  div > aside {
+    width: 25%;
+    margin: 50px 10% 0 5%;
+    box-sizing: border-box;
+  }
+}
