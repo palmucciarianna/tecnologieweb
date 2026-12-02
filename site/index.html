@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tecnologie Web — Course Hub</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="brand-badge">TW</span>
+        <div>
+          <h1>Tecnologie Web</h1>
+          <p class="subtitle">Hub di studio · Teoria, Lab, Esercizi, Quiz &amp; Progetto</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="progress-pill" title="Progresso di studio salvato in locale">
+          <span id="progress-text">0 / 0 completati</span>
+          <div class="progress-bar-wrap">
+            <div id="progress-bar" class="progress-bar-fill"></div>
+          </div>
+        </div>
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Cambia tema" title="Cambia tema chiaro/scuro">
+          🌓
+        </button>
+      </div>
+    </div>
+
+    <div class="container controls-row">
+      <div class="search-wrap">
+        <input id="search-input" type="search" placeholder="Cerca slide, lab, quiz, esercizi (es. flexbox, ajax, vue, lab03)..." aria-label="Cerca risorse">
+        <button id="clear-search" class="clear-btn" type="button" hidden aria-label="Pulisci ricerca">✕</button>
+      </div>
+
+      <nav class="tabs" aria-label="Categorie">
+        <button class="tab active" data-tab="all" type="button">Tutto</button>
+        <button class="tab" data-tab="theory" type="button">Teoria</button>
+        <button class="tab" data-tab="labs" type="button">Laboratori</button>
+        <button class="tab" data-tab="exercises" type="button">Esercizi</button>
+        <button class="tab" data-tab="quizzes" type="button">Quiz</button>
+        <button class="tab" data-tab="project" type="button">Progetto</button>
+        <button class="tab" data-tab="archive2526" type="button">Archivio 25-26</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section class="server-banner" id="server-banner">
+      <div>
+        <strong>Nota per Lab 04–07 e Fetch/JSON:</strong>
+        i lab con <code>fetch()</code>, Vue o PHP non funzionano aprendo il file via <code>file://</code>.
+        Avvia un server locale dalla root <code>tecnologieweb/</code>:
+        <code id="server-cmd">python3 -m http.server 8000</code>
+        <button id="copy-server-cmd" class="mini-btn" type="button">Copia comando</button>
+      </div>
+      <span class="banner-hint">Poi apri <code>http://localhost:8000/site/</code></span>
+    </section>
+
+    <div id="sections-root"></div>
+
+    <section class="tools-section" id="tools-section">
+      <h2 class="section-title">Note &amp; Strumenti Utili</h2>
+      <div id="tools-grid" class="tools-grid"></div>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <p>Tecnologie Web · Tutti i collegamenti puntano ai file locali del repository · Progresso salvato nel browser (<code>localStorage</code>)</p>
+    <button id="reset-progress" class="link-danger" type="button">Azzera progresso</button>
+  </footer>
+
+  <!-- Lightbox per sfogliare gli screenshot dei quiz -->
+  <div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+    <div class="lightbox-backdrop" data-close="true"></div>
+    <div class="lightbox-dialog">
+      <div class="lightbox-header">
+        <div>
+          <h3 id="lightbox-title">Quiz</h3>
+          <span id="lightbox-counter" class="lightbox-counter">1 / 1</span>
+        </div>
+        <div class="lightbox-actions">
+          <a id="lightbox-open-raw" class="mini-btn" href="#" target="_blank" rel="noopener">Apri originale ↗</a>
+          <button id="lightbox-close" class="icon-btn" type="button" aria-label="Chiudi">✕</button>
+        </div>
+      </div>
+      <div class="lightbox-body">
+        <button id="lightbox-prev" class="nav-arrow" type="button" aria-label="Immagine precedente">‹</button>
+        <div class="lightbox-img-wrap">
+          <img id="lightbox-img" src="" alt="Screenshot quiz">
+        </div>
+        <button id="lightbox-next" class="nav-arrow" type="button" aria-label="Immagine successiva">›</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
