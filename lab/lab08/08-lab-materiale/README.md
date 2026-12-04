@@ -4,6 +4,12 @@ Progetto completo del blog con frontend **Vue 3** (`index.html`, `js/`) e backen
 
 ---
 
+**Routing:** lato backend è [`api/index.php`](api/index.php) a smistare le richieste verso i controller in base a metodo HTTP ed endpoint (lato frontend se ne occupa [`js/router.js`](js/router.js)).
+
+**Nota Vue:** nei `methods` dei componenti ricordati sempre di usare `this.` per accedere a dati e router (es. `this.$router.push(...)`, `this.errore`).
+
+---
+
 ## Come avviare il progetto
 1. Avvia **Apache** e **MySQL** da **XAMPP**.
 2. Se non l'hai già fatto nel lab precedente, importa in **phpMyAdmin** (in quest'ordine):
